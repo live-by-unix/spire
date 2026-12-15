@@ -287,18 +287,31 @@ pub fn parse_hosts_file(text: &str) -> (Vec<String>, Vec<String>) {
         if line.is_empty() || line.starts_with('#') {
             continue;
         }
-        let mut parts = line.split_whitespace();
-        let _addr = parts.next();
-        for host in parts {
-            // Strip inline comments.
-            let host = host.split('#').next().unwrap_or("").trim();
-            if host.is_empty() {
-                continue;
+        let tokens: Vec<&str> = line
+            .split('#')
+            .next()
+            .unwrap_or("")
+            .split_whitespace()
+            .collect();
+        if tokens.is_empty() {
+            continue;
+        }
+        // Hosts format: first token is an IP literal. Bare-domain lists
+        // (e.g. Disconnect) have exactly one domain per line.
+        if tokens[0].parse::<std::net::IpAddr>().is_ok() {
+            for host in &tokens[1..] {
+                match normalize_domain(host) {
+                    Some(d) => domains.push(d.to_string()),
+                    None => errors.push(format!("line {}: invalid host '{host}'", i + 1)),
+                }
             }
-            match normalize_domain(host) {
+        } else if tokens.len() == 1 {
+            match normalize_domain(tokens[0]) {
                 Some(d) => domains.push(d.to_string()),
-                None => errors.push(format!("line {}: invalid host '{host}'", i + 1)),
+                None => errors.push(format!("line {}: invalid host '{}'", i + 1, tokens[0])),
             }
+        } else {
+            errors.push(format!("line {}: unrecognized format", i + 1));
         }
     }
     (domains, errors)

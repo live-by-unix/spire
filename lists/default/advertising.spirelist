@@ -4,7 +4,6 @@
   "name": "Spire Ad Blocking",
   "description": "Advertising-domain protections seeded with major ad networks. Import a community hosts list (e.g. StevenBlack/hosts) for comprehensive coverage.",
   "author": "Spire",
-  "version": "1.0.0",
   "license": "BSD-3-Clause",
   "rules": [
     { "type": "domain", "value": "doubleclick.net", "action": "block" },

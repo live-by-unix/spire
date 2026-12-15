@@ -4,7 +4,6 @@
   "name": "Spire Essentials",
   "description": "Essential protections that ship enabled with Spire. Blocks public wildcard-DNS services that resolve arbitrary names to loopback or attacker-chosen IPs (DNS rebinding / SSRF surface). This list cannot be deleted, only disabled.",
   "author": "Spire",
-  "version": "1.0.0",
   "license": "BSD-3-Clause",
   "rules": [
     { "type": "domain", "value": "localtest.me", "action": "block" },

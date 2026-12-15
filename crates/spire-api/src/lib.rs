@@ -70,32 +70,32 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/v1/settings", get(get_settings).put(put_settings))
         .route("/v1/lists", get(list_lists).post(create_list))
         .route(
-            "/v1/lists/:id",
+            "/v1/lists/{id}",
             get(get_list).put(update_list).delete(delete_list),
         )
-        .route("/v1/lists/:id/enable", post(enable_list))
-        .route("/v1/lists/:id/disable", post(disable_list))
-        .route("/v1/lists/:id/export", get(export_list))
+        .route("/v1/lists/{id}/enable", post(enable_list))
+        .route("/v1/lists/{id}/disable", post(disable_list))
+        .route("/v1/lists/{id}/export", get(export_list))
         .route(
-            "/v1/lists/:id/rules",
+            "/v1/lists/{id}/rules",
             get(list_rules).post(add_rule_to_list),
         )
-        .route("/v1/lists/:id/update", post(update_list_remote))
+        .route("/v1/lists/{id}/update", post(update_list_remote))
         .route("/v1/rules", get(list_all_rules).post(create_manual_rule))
-        .route("/v1/rules/:id", delete(delete_rule).put(update_rule))
-        .route("/v1/rules/:id/enable", post(enable_rule))
-        .route("/v1/rules/:id/disable", post(disable_rule))
+        .route("/v1/rules/{id}", delete(delete_rule).put(update_rule))
+        .route("/v1/rules/{id}/enable", post(enable_rule))
+        .route("/v1/rules/{id}/disable", post(disable_rule))
         .route("/v1/activity", get(list_activity).delete(clear_activity))
         .route("/v1/stats", get(stats))
         .route("/v1/bypasses", get(list_bypasses).post(create_bypass))
-        .route("/v1/bypasses/:id", delete(remove_bypass))
+        .route("/v1/bypasses/{id}", delete(remove_bypass))
         .route("/v1/check", get(check_domain)) // extension lookup
         .route("/v1/blockinfo", get(block_info)) // extension block details
         .route("/v1/providers", get(list_providers))
         .route("/v1/import/preview", post(import_preview))
         .route("/v1/import", post(import_apply))
         .route("/v1/import/url", post(import_url))
-        .route("/v1/export/:id", get(export_list_standalone))
+        .route("/v1/export/{id}", get(export_list_standalone))
         .layer(axum::middleware::from_fn_with_state(
             state.clone(),
             auth_middleware,
@@ -557,16 +557,23 @@ async fn update_list_remote(
         .map_err(|e| (StatusCode::BAD_GATEWAY, e.to_string()))?;
     let parsed = parse_downloaded(&bytes, &meta.name)
         .map_err(|e| (StatusCode::BAD_REQUEST, e.to_string()))?;
+    // Re-home parsed rules under the existing list id and fix provenance.
+    let mut rules = parsed.list.rules;
+    let rule_count = rules.len();
+    for r in &mut rules {
+        r.list_id = Some(id.clone());
+        r.source = RuleSource::List {
+            list_id: id.clone(),
+            list_name: meta.name.clone(),
+        };
+    }
     // Preserve user metadata; only replace rules for remote lists.
-    state
-        .storage
-        .replace_list_rules(&id, &parsed.list.rules)
-        .map_err(err)?;
+    state.storage.replace_list_rules(&id, &rules).map_err(err)?;
     let mut updated = meta.clone();
     updated.updated_at = chrono::Utc::now();
     updated.last_update_check = Some(chrono::Utc::now());
     updated.content_hash = Some(hash);
-    updated.rule_count = parsed.list.rules.len() as u64;
+    updated.rule_count = rule_count as u64;
     state.storage.upsert_list(&updated).map_err(err)?;
     state.dns_control.reload_rules();
     Ok(Json(updated))

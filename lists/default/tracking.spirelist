@@ -4,7 +4,6 @@
   "name": "Spire Tracker Protection",
   "description": "Tracking/telemetry domain protections seeded from well-known tracker domains. Use 'Update from source' to pull the maintained Disconnect simple tracking list for broader coverage.",
   "author": "Spire",
-  "version": "1.0.0",
   "license": "BSD-3-Clause",
   "source_url": "https://s3.amazonaws.com/lists.disconnect.me/simple_tracking.txt",
   "rules": [
