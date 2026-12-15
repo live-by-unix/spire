@@ -26,6 +26,7 @@
     backdrop-filter: blur(12px);
   }
   .shield { display:flex; justify-content:center; margin-bottom: 20px; }
+  .shield img { width: 96px; height: 96px; object-fit: contain; filter: drop-shadow(0 8px 24px rgba(51,102,255,.45)); }
   h1 { font-size: 26px; font-weight: 700; text-align:center; letter-spacing:.2px; }
   .sub { text-align:center; color:#9aa7cf; margin-top:8px; font-size:15px; }
   .domain {
@@ -54,10 +55,7 @@
 <body>
   <div class="card">
     <div class="shield">
-      <svg width="72" height="72" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="#3366ff"/>
-        <path d="M8.5 12.5 11 15l4.5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      </svg>
+      <img src="logo.png" alt="Spire" width="96" height="96">
     </div>
     <h1>Spire Protected You</h1>
     <p class="sub">This website was blocked by your Spire protection settings.</p>
