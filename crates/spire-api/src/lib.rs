@@ -16,8 +16,8 @@ use spire_core::domain::Domain;
 use spire_core::models::*;
 use spire_core::settings::{DnsProvider, Settings};
 use spire_lists::{
-    export_spirelist, fetch_remote_list, merge_rules, parse_downloaded, parse_spirelist,
-    rules_from_inputs,
+    detect_format, export_spirelist, fetch_remote_list, merge_rules, parse_downloaded,
+    parse_spirelist, rules_from_inputs, ListFormat,
 };
 use spire_storage::Storage;
 use std::net::SocketAddr;
@@ -1009,18 +1009,18 @@ async fn import_apply(
     if req.content.len() > spire_lists::MAX_IMPORT_BYTES {
         return Err((StatusCode::PAYLOAD_TOO_LARGE, "file too large".into()));
     }
-    let is_hosts = req
+    let fallback_name = req
         .filename
         .as_deref()
-        .map(|f| f.ends_with("hosts"))
-        .unwrap_or(false)
-        || (!req.content.trim_start().starts_with('{') && req.filename.is_some());
-
-    let parsed = if is_hosts {
-        parse_downloaded(req.content.as_bytes(), "Imported hosts")
-            .map_err(|e| (StatusCode::BAD_REQUEST, e.to_string()))?
-    } else {
-        parse_spirelist(&req.content).map_err(|e| (StatusCode::BAD_REQUEST, e.to_string()))?
+        .and_then(|f| f.rsplit(['/', '\\']).next())
+        .filter(|s| !s.is_empty())
+        .unwrap_or("Imported hosts");
+    let parsed = match detect_format(req.content.as_bytes()) {
+        ListFormat::Hosts => parse_downloaded(req.content.as_bytes(), fallback_name)
+            .map_err(|e| (StatusCode::BAD_REQUEST, e.to_string()))?,
+        ListFormat::SpireList => {
+            parse_spirelist(&req.content).map_err(|e| (StatusCode::BAD_REQUEST, e.to_string()))?
+        }
     };
 
     match req.mode.as_str() {

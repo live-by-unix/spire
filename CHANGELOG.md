@@ -4,6 +4,14 @@ All notable changes to Spire are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1]
+
+### Fixed
+
+- List import now detects `.spirelist` vs hosts-file format from content
+  instead of relying on the filename, so pasted/imported hosts lists without a
+  `.hosts` filename (and remote URL imports) parse correctly.
+
 ## [1.0.0] — Unreleased
 
 ### Added
