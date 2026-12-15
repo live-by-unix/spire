@@ -20,7 +20,7 @@ jobs:
       matrix:
         include:
           - { name: macos-arm64, os: macos-latest, target: aarch64-apple-darwin, tauri_args: "--target aarch64-apple-darwin" }
-          - { name: macos-x64, os: macos-13, target: x86_64-apple-darwin, tauri_args: "--target x86_64-apple-darwin" }
+          - { name: macos-x64, os: macos-latest, target: x86_64-apple-darwin, tauri_args: "--target x86_64-apple-darwin" }
           - { name: windows-x64, os: windows-latest, target: "", tauri_args: "" }
           - { name: linux-x64, os: ubuntu-22.04, target: "", tauri_args: "" }
     steps:
