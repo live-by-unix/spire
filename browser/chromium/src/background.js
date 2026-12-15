@@ -73,6 +73,15 @@ chrome.webNavigation.onBeforeNavigate.addListener((details) => {
   handleNavigation(details.tabId, details.url);
 });
 
+// The blocked page messages us after creating a bypass or allow rule so we
+// can drop the stale cached "blocked" verdict for that host immediately
+// (otherwise the continue/bypass navigation would be redirected right back).
+chrome.runtime.onMessage.addListener((msg) => {
+  if (msg && msg.type === "spire-invalidate" && typeof msg.host === "string") {
+    checkCache.delete(msg.host);
+  }
+});
+
 // Re-check periodically so cache stays fresh and pairing changes apply.
 chrome.alarms.create("spire-refresh", { periodInMinutes: 1 });
 chrome.alarms.onAlarm.addListener(() => checkCache.clear());

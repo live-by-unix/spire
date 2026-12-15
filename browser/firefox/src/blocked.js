@@ -45,9 +45,28 @@ function showErr(e) {
   document.getElementById("err").textContent = String(e.message || e);
 }
 
-// Deliberate unsafe continue: just navigate to the original URL.
-document.getElementById("continue").addEventListener("click", () => {
+// Drop the extension's cached "blocked" verdict, then navigate. Without the
+// invalidation the service worker would redirect this navigation straight
+// back to the block page.
+async function go() {
+  try {
+    await chrome.runtime.sendMessage({ type: "spire-invalidate", host });
+  } catch { /* background worker may be asleep; navigation still proceeds */ }
   chrome.tabs.update({ url: originalUrl });
+}
+
+// Deliberate unsafe continue. DNS still blocks the domain, so create a
+// one-hour bypass first — otherwise the site could never load.
+document.getElementById("continue").addEventListener("click", async () => {
+  try {
+    await api("/v1/bypasses", {
+      method: "POST",
+      body: JSON.stringify({ domain: host, ttl_secs: 3600 }),
+    });
+    await go();
+  } catch (e) {
+    showErr(e);
+  }
 });
 
 // Temporary bypass: tell Spire to allow this domain for 5 minutes, then continue.
@@ -57,7 +76,7 @@ document.getElementById("bypass5").addEventListener("click", async () => {
       method: "POST",
       body: JSON.stringify({ domain: host, ttl_secs: 300 }),
     });
-    chrome.tabs.update({ url: originalUrl });
+    await go();
   } catch (e) {
     showErr(e);
   }
@@ -70,7 +89,7 @@ document.getElementById("allowlist").addEventListener("click", async () => {
       method: "POST",
       body: JSON.stringify({ type: "domain", value: host, action: "allow" }),
     });
-    chrome.tabs.update({ url: originalUrl });
+    await go();
   } catch (e) {
     showErr(e);
   }
