@@ -136,10 +136,18 @@ async fn main() -> Result<()> {
     });
 
     // Wait for shutdown signal.
-    let mut sigint = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
-    tokio::select! {
-        _ = tokio::signal::ctrl_c() => {},
-        _ = sigint.recv() => {},
+    #[cfg(unix)]
+    {
+        let mut sigterm =
+            tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
+        tokio::select! {
+            _ = tokio::signal::ctrl_c() => {},
+            _ = sigterm.recv() => {},
+        }
+    }
+    #[cfg(not(unix))]
+    {
+        tokio::signal::ctrl_c().await?;
     }
     info!("shutdown signal received");
 
@@ -169,6 +177,7 @@ fn write_secret(path: &PathBuf, contents: &str) -> Result<()> {
     Ok(())
 }
 
+#[cfg(unix)]
 use std::process::Command;
 
 fn seed_builtin_lists(storage: &Storage) -> Result<()> {
