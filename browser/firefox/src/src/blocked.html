@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spire Protected You</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(1200px 800px at 50% -10%, #1a2d8f 0%, #0b1120 55%, #070b14 100%);
+    color: #e8ecf8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    width: 100%; max-width: 560px;
+    background: rgba(17, 24, 45, 0.85);
+    border: 1px solid rgba(120, 140, 220, 0.25);
+    border-radius: 20px;
+    padding: 40px 36px;
+    box-shadow: 0 24px 80px rgba(0,0,0,.5);
+    backdrop-filter: blur(12px);
+  }
+  .shield { display:flex; justify-content:center; margin-bottom: 20px; }
+  h1 { font-size: 26px; font-weight: 700; text-align:center; letter-spacing:.2px; }
+  .sub { text-align:center; color:#9aa7cf; margin-top:8px; font-size:15px; }
+  .domain {
+    margin: 22px auto 0; width: fit-content;
+    font-family: ui-monospace, Menlo, monospace; font-size: 15px;
+    background: rgba(51,102,255,.15); border:1px solid rgba(89,149,255,.4);
+    color:#bcd9ff; padding: 8px 16px; border-radius: 999px;
+  }
+  details { margin-top: 24px; border-top: 1px solid rgba(120,140,220,.2); padding-top: 16px; }
+  summary { cursor:pointer; color:#8ebdff; font-size:14px; user-select:none; }
+  .kv { display:grid; grid-template-columns: 130px 1fr; gap: 8px 12px; margin-top:14px; font-size:13px; }
+  .kv dt { color:#8b96bd; } .kv dd { color:#e8ecf8; word-break:break-all; }
+  .actions { margin-top: 26px; display:flex; flex-direction:column; gap:10px; }
+  button {
+    border:none; border-radius:10px; padding:12px 16px; font-size:14px; font-weight:600;
+    cursor:pointer; transition: filter .15s;
+  }
+  button:hover { filter: brightness(1.1); }
+  .btn-primary { background:#3366ff; color:#fff; }
+  .btn-danger { background:#dc2626; color:#fff; }
+  .btn-ghost { background:transparent; color:#9aa7cf; border:1px solid rgba(120,140,220,.3); }
+  .note { font-size:12px; color:#6b7699; text-align:center; margin-top:18px; }
+  .err { color:#fca5a5; font-size:13px; text-align:center; margin-top:10px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="shield">
+      <svg width="72" height="72" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="#3366ff"/>
+        <path d="M8.5 12.5 11 15l4.5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </div>
+    <h1>Spire Protected You</h1>
+    <p class="sub">This website was blocked by your Spire protection settings.</p>
+    <div class="domain" id="domain">…</div>
+
+    <details id="advanced">
+      <summary>Advanced</summary>
+      <dl class="kv">
+        <dt>Blocked domain</dt><dd id="d-domain">—</dd>
+        <dt>Matching rule</dt><dd id="d-rule">—</dd>
+        <dt>Matching list</dt><dd id="d-list">—</dd>
+        <dt>Blocked at</dt><dd id="d-time">—</dd>
+        <dt>Reason</dt><dd id="d-reason">—</dd>
+      </dl>
+    </details>
+
+    <div class="actions">
+      <button class="btn-primary" id="continue">Continue to site (unsafe)</button>
+      <button class="btn-ghost" id="bypass5">Bypass for 5 minutes</button>
+      <button class="btn-ghost" id="allowlist">Always allow this domain</button>
+    </div>
+    <div class="err" id="err"></div>
+    <p class="note">Continuing bypasses Spire's DNS protection for this domain only. DNS-level filtering remains active for everything else.</p>
+  </div>
+<script src="blocked.js"></script>
+</body>
+</html>

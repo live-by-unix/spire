@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-spire-50: #eef6ff;
+  --color-spire-100: #d9eaff;
+  --color-spire-200: #bcd9ff;
+  --color-spire-300: #8ebdff;
+  --color-spire-400: #5995ff;
+  --color-spire-500: #3366ff;
+  --color-spire-600: #1f49f5;
+  --color-spire-700: #1737e1;
+  --color-spire-800: #192fb6;
+  --color-spire-900: #1a2d8f;
+  --color-spire-950: #0b1a4d;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}

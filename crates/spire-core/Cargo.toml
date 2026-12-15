@@ -1,0 +1,17 @@
+[package]
+name = "spire-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Core types and shared logic for Spire"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+idna.workspace = true
+unicode-normalization.workspace = true
+psl = "2"

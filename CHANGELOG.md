@@ -1,0 +1,40 @@
+# Changelog
+
+All notable changes to Spire are documented here. Format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [1.0.0] — Unreleased
+
+### Added
+
+- DNS filtering engine: UDP+TCP listener, plain/DoH/DoT upstreams, TTL cache,
+  timeouts with multi-provider failover, graceful shutdown.
+- Rule engine: domain, host, wildcard, and TLD/suffix rules; allow/block
+  precedence by specificity; case/IDNA normalization; public-suffix-aware
+  metadata.
+- SQLite storage: lists, rules, activity, bypasses, settings, pairing codes.
+- `.spirelist` v1 JSON format plus hosts-file import; preview, merge, replace,
+  dedupe, and remote HTTPS updates with hash verification.
+- Local authenticated API on `127.0.0.1` for UI and extensions.
+- macOS (`networksetup` + LaunchDaemon), Windows (`netsh` + service), and
+  Linux (`resolvectl` + systemd) DNS capture/apply/restore.
+- Tauri 2 desktop app: Dashboard, Lists, Rules, Activity, Statistics,
+  Settings, About; dark/light/system theme; system tray.
+- Chromium (MV3) and Firefox browser extensions with the branded
+  "Spire Protected You" block page, temporary bypass, and allowlist actions.
+- Built-in starter lists: Essentials (DNS-rebinding protection), Malware,
+  Tracker, Advertising — all editable/disableable.
+
+### Security
+
+- Loopback-only API with bearer-token auth; extension tokens issued via
+  single-use pairing codes; token stored owner-only.
+- Import size/rule-count limits; atomic DNS state writes.
+
+### Known limitations
+
+- Windows service packaging and ARM64 builds are produced by CI; manual
+  verification on those platforms is pending hardware access.
+- Linux support targets systemd-resolved distros; NetworkManager-only systems
+  fall back to manual DNS configuration (documented).

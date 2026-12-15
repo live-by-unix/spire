@@ -1,0 +1,27 @@
+[package]
+name = "spire-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Spire desktop application"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-shell = "2"
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+spire-core.workspace = true
+spire-storage.workspace = true
+spire-rules.workspace = true
+spire-api.workspace = true
+spire-platform.workspace = true
+spire-lists.workspace = true
+spire-dns.workspace = true

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spire Extension Options</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 520px; margin: 48px auto; padding: 0 20px; color: #1c2333; }
+  h1 { font-size: 22px; } .sub { color:#667; font-size:14px; margin-bottom:24px; }
+  label { display:block; font-size:13px; font-weight:600; margin:16px 0 6px; }
+  input { width:100%; padding:10px 12px; border:1px solid #ccd; border-radius:8px; font-size:14px; box-sizing:border-box; }
+  button { margin-top:20px; padding:10px 20px; background:#3366ff; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; }
+  button:hover { filter:brightness(1.1); }
+  .status { margin-top:14px; font-size:13px; }
+  .ok { color:#047857; } .err { color:#b91c1c; }
+  code { background:#f1f3f9; padding:2px 6px; border-radius:4px; }
+</style>
+</head>
+<body>
+  <h1>Spire Protection</h1>
+  <p class="sub">Connect this extension to your local Spire service to get branded block pages.</p>
+
+  <label>Spire API address</label>
+  <input id="api" value="http://127.0.0.1:47821" />
+
+  <label>Pairing code</label>
+  <input id="code" placeholder="6-digit code from Spire → Settings → Browser integration" inputmode="numeric" />
+
+  <button id="pair">Pair with Spire</button>
+  <div class="status" id="status"></div>
+
+  <p style="margin-top:32px;font-size:12px;color:#889">
+    DNS filtering works whether or not this extension is installed. The extension only improves the blocked-site experience.
+    If Spire isn't running, this extension does nothing.
+  </p>
+
+<script src="options.js"></script>
+</body>
+</html>

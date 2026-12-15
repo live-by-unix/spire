@@ -1,0 +1,19 @@
+[package]
+name = "spire-platform"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OS integration for Spire: DNS configuration and service management"
+
+[dependencies]
+spire-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-service = "0.7"
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_System_Threading"] }
