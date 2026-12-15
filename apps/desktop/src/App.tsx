@@ -12,6 +12,7 @@ import {
   ShieldOff,
 } from "lucide-react";
 import { apiGet, apiPost, ensureService } from "./api";
+import logoUrl from "./assets/logo.png";
 import type { Status } from "./types";
 import { cn } from "./components/ui";
 import Dashboard from "./pages/Dashboard";
@@ -89,7 +90,7 @@ export default function App() {
       {/* Sidebar */}
       <aside className="w-56 shrink-0 border-r border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col">
         <div className="flex items-center gap-2.5 px-5 h-16 border-b border-zinc-200 dark:border-zinc-800">
-          <Shield className="text-spire-600" size={24} />
+          <img src={logoUrl} alt="Spire" className="h-9 w-9 rounded-xl shadow-sm" />
           <div>
             <div className="font-bold text-lg leading-none">Spire</div>
             <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Your internet. Your rules.</div>

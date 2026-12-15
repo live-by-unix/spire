@@ -4,6 +4,16 @@ All notable changes to Spire are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.2]
+
+### Added
+
+- Spire logo now shown in the app sidebar; dedicated monochrome template icon for the macOS menu bar.
+
+### Fixed
+
+- Blocked page (browser extensions) now displays the Spire logo.
+
 ## [1.0.1]
 
 ### Fixed

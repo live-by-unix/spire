@@ -189,13 +189,24 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     let quit = MenuItem::with_id(app, "quit", "Quit Spire", true, None::<&str>)?;
     let menu = Menu::with_items(app, &[&open, &toggle, &activity, &lists, &settings, &quit])?;
 
+    // macOS menu bar uses a dedicated monochrome template icon (adapts to
+    // light/dark menu bar); other platforms use the full-color app icon.
+    #[cfg(target_os = "macos")]
+    let tray_icon = tauri::image::Image::from_bytes(include_bytes!("../icons/tray-template.png")).ok();
+    #[cfg(not(target_os = "macos"))]
+    let tray_icon = app.default_window_icon().cloned();
+
     let mut tray = TrayIconBuilder::new()
         .menu(&menu)
         .show_menu_on_left_click(false)
         .tooltip("Spire — DNS protection");
-    // Use the app icon for the tray.
-    if let Some(icon) = app.default_window_icon() {
-        tray = tray.icon(icon.clone());
+    #[cfg(target_os = "macos")]
+    if let Some(icon) = tray_icon {
+        tray = tray.icon_templated(icon);
+    }
+    #[cfg(not(target_os = "macos"))]
+    if let Some(icon) = tray_icon {
+        tray = tray.icon(icon);
     }
     tray.on_menu_event(|app, event| match event.id.as_ref() {
         "open" => show_main_window(app),
