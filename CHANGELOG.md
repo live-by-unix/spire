@@ -4,6 +4,12 @@ All notable changes to Spire are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.4]
+
+### Fixed
+
+- Browser extension block-page actions (Continue unsafe, Bypass 5 minutes, Always allow) now navigate correctly in both Chromium and Firefox — replaced `chrome.tabs.update` (requires tabId in Firefox, unreliable from extension pages) with direct navigation. Extension version 1.0.1.
+
 ## [1.0.3]
 
 ### Fixed

@@ -3456,7 +3456,7 @@ dependencies = [
 
 [[package]]
 name = "spire-api"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "async-trait",
  "axum",
@@ -3480,7 +3480,7 @@ dependencies = [
 
 [[package]]
 name = "spire-core"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "chrono",
  "idna",
@@ -3495,7 +3495,7 @@ dependencies = [
 
 [[package]]
 name = "spire-desktop"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "anyhow",
  "reqwest 0.12.28",
@@ -3518,7 +3518,7 @@ dependencies = [
 
 [[package]]
 name = "spire-dns"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "chrono",
  "futures-util",
@@ -3540,7 +3540,7 @@ dependencies = [
 
 [[package]]
 name = "spire-lists"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "chrono",
  "hex",
@@ -3557,7 +3557,7 @@ dependencies = [
 
 [[package]]
 name = "spire-platform"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "chrono",
  "serde",
@@ -3572,7 +3572,7 @@ dependencies = [
 
 [[package]]
 name = "spire-rules"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "chrono",
  "serde",
@@ -3584,7 +3584,7 @@ dependencies = [
 
 [[package]]
 name = "spire-service"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -3606,7 +3606,7 @@ dependencies = [
 
 [[package]]
 name = "spire-storage"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "chrono",
  "hex",

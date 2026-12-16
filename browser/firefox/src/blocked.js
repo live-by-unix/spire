@@ -47,12 +47,16 @@ function showErr(e) {
 
 // Drop the extension's cached "blocked" verdict, then navigate. Without the
 // invalidation the service worker would redirect this navigation straight
-// back to the block page.
+// back to the block page. We navigate via location.href rather than
+// chrome.tabs.update because tabs.update requires a tabId in Firefox and
+// is unreliable from extension pages; a normal navigation fires
+// webNavigation.onBeforeNavigate exactly like a typed URL would.
 async function go() {
   try {
-    await chrome.runtime.sendMessage({ type: "spire-invalidate", host });
+    const rt = typeof browser !== "undefined" ? browser : chrome;
+    await rt.runtime.sendMessage({ type: "spire-invalidate", host });
   } catch { /* background worker may be asleep; navigation still proceeds */ }
-  chrome.tabs.update({ url: originalUrl });
+  location.href = originalUrl;
 }
 
 // Deliberate unsafe continue. DNS still blocks the domain, so create a
