@@ -41,8 +41,13 @@ async function isBlocked(host) {
   if (cached && cached.expires > now) return cached.blocked;
   const res = await apiFetch(`/v1/check?host=${encodeURIComponent(host)}`);
   const blocked = !!(res && res.blocked);
-  checkCache.set(host, { blocked, expires: now + CHECK_TTL_MS });
-  if (checkCache.size > 5000) checkCache.clear();
+  // Only cache "allowed" verdicts. Blocked verdicts are always re-fetched so
+  // a bypass/allow rule created seconds ago takes effect on the very next
+  // navigation — no reliance on cache-invalidation messages reaching us.
+  if (!blocked) {
+    checkCache.set(host, { blocked, expires: now + CHECK_TTL_MS });
+    if (checkCache.size > 5000) checkCache.clear();
+  }
   return blocked;
 }
 

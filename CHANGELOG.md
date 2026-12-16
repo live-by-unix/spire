@@ -8,7 +8,7 @@ All notable changes to Spire are documented here. Format follows
 
 ### Fixed
 
-- Browser extension block-page actions (Continue unsafe, Bypass 5 minutes, Always allow) now navigate correctly in both Chromium and Firefox — replaced `chrome.tabs.update` (requires tabId in Firefox, unreliable from extension pages) with direct navigation. Extension version 1.0.1.
+- Browser extension block-page actions (Continue unsafe, Bypass 5 minutes, Always allow) now work in both Chromium and Firefox: replaced `chrome.tabs.update` (requires tabId in Firefox) with direct navigation, and stopped caching "blocked" verdicts so bypasses/allow rules take effect on the very next navigation without depending on cache-invalidation messages. Extension version 1.0.2.
 
 ## [1.0.3]
 
