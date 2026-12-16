@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { apiDelete, apiGet } from "../api";
 import type { ActivityEvent } from "../types";
-import { Badge, Button, Card, EmptyState, ErrorBanner, Input, Spinner } from "../components/ui";
+import { Badge, Button, Card, ConfirmDialog, EmptyState, ErrorBanner, Input, Spinner } from "../components/ui";
 import { Activity as ActivityIcon, Trash2, Search } from "lucide-react";
 
 export default function ActivityPage() {
@@ -10,6 +10,8 @@ export default function ActivityPage() {
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<"all" | "block" | "allow">("all");
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [clearing, setClearing] = useState(false);
 
   const load = async () => {
     try {
@@ -32,9 +34,16 @@ export default function ActivityPage() {
   }, [search, filter]);
 
   const clear = async () => {
-    if (!confirm("Clear all activity history?")) return;
-    await apiDelete("/v1/activity");
-    load();
+    setClearing(true);
+    try {
+      await apiDelete("/v1/activity");
+      setConfirmClear(false);
+      await load();
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      setClearing(false);
+    }
   };
 
   if (loading) return <div className="flex justify-center py-20"><Spinner className="h-8 w-8" /></div>;
@@ -46,7 +55,7 @@ export default function ActivityPage() {
           <h1 className="text-xl font-bold">Activity</h1>
           <p className="text-sm text-zinc-500">DNS queries processed by Spire.</p>
         </div>
-        <Button variant="outline" onClick={clear}><Trash2 size={14} /> Clear history</Button>
+        <Button variant="outline" onClick={() => setConfirmClear(true)}><Trash2 size={14} /> Clear history</Button>
       </div>
 
       {error && <ErrorBanner message={error} onDismiss={() => setError(null)} />}
@@ -95,6 +104,17 @@ export default function ActivityPage() {
           </div>
         )}
       </Card>
+
+      <ConfirmDialog
+        open={confirmClear}
+        onClose={() => setConfirmClear(false)}
+        onConfirm={clear}
+        title="Clear activity history?"
+        confirmLabel="Clear history"
+        busy={clearing}
+      >
+        This permanently deletes all recorded DNS activity. This cannot be undone.
+      </ConfirmDialog>
     </div>
   );
 }

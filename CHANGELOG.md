@@ -4,6 +4,12 @@ All notable changes to Spire are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.3]
+
+### Fixed
+
+- Delete actions (lists, rules, activity history) now use an in-app confirmation dialog instead of the unsupported native `confirm()` dialog, which silently blocked deletions in the Tauri webview. Delete failures now surface error messages.
+
 ## [1.0.2]
 
 ### Added

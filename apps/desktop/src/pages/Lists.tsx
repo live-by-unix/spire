@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { apiDelete, apiGet, apiPost, apiPut } from "../api";
 import type { ImportPreview, ListMeta, ProtectionList } from "../types";
-import { Badge, Button, Card, EmptyState, ErrorBanner, Input, Modal, Spinner, Textarea, Toggle } from "../components/ui";
+import { Badge, Button, Card, ConfirmDialog, EmptyState, ErrorBanner, Input, Modal, Spinner, Textarea, Toggle } from "../components/ui";
 import { ListChecks, Plus, Upload, Download, RefreshCw, Trash2, Pencil, GitMerge } from "lucide-react";
 
 export default function Lists() {
@@ -12,6 +12,8 @@ export default function Lists() {
   const [createOpen, setCreateOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [mergeOpen, setMergeOpen] = useState<ListMeta | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<ListMeta | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const load = async () => {
     try {
@@ -38,12 +40,15 @@ export default function Lists() {
   };
 
   const remove = async (l: ListMeta) => {
-    if (!confirm(`Delete list "${l.name}" and all its rules?`)) return;
+    setDeleting(true);
     try {
       await apiDelete(`/v1/lists/${l.id}`);
-      load();
+      setPendingDelete(null);
+      await load();
     } catch (e) {
       setError(String(e));
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -128,7 +133,7 @@ export default function Lists() {
                 <Button size="sm" variant="outline" onClick={() => exportList(l)} title="Export"><Download size={13} /></Button>
                 <Button size="sm" variant="outline" onClick={() => setMergeOpen(l)} title="Merge import into this list"><GitMerge size={13} /></Button>
                 {!l.essential && (
-                  <Button size="sm" variant="ghost" className="text-red-500" onClick={() => remove(l)}><Trash2 size={13} /></Button>
+                  <Button size="sm" variant="ghost" className="text-red-500" onClick={() => setPendingDelete(l)}><Trash2 size={13} /></Button>
                 )}
               </div>
             </Card>
@@ -165,6 +170,18 @@ export default function Lists() {
           </div>
         )}
       </Modal>
+
+      <ConfirmDialog
+        open={!!pendingDelete}
+        onClose={() => setPendingDelete(null)}
+        onConfirm={() => pendingDelete && remove(pendingDelete)}
+        title={`Delete "${pendingDelete?.name ?? ""}"?`}
+        confirmLabel="Delete list"
+        busy={deleting}
+      >
+        This permanently deletes the list and all {pendingDelete?.rule_count ?? 0} of its rules.
+        This cannot be undone.
+      </ConfirmDialog>
 
       <CreateListModal open={createOpen} onClose={() => setCreateOpen(false)} onDone={() => { setCreateOpen(false); load(); }} />
       <ImportModal open={importOpen} onClose={() => setImportOpen(false)} onDone={() => { setImportOpen(false); load(); }} lists={lists} />

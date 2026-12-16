@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { apiDelete, apiGet, apiPost } from "../api";
 import type { ListMeta, Rule } from "../types";
-import { Badge, Button, Card, EmptyState, ErrorBanner, Input, Modal, Spinner, Toggle } from "../components/ui";
+import { Badge, Button, Card, ConfirmDialog, EmptyState, ErrorBanner, Input, Modal, Spinner, Toggle } from "../components/ui";
 import { Plus, ScrollText, Search, Trash2 } from "lucide-react";
 
 function ruleText(r: Rule): string {
@@ -29,6 +29,8 @@ export default function Rules() {
   const [filterAction, setFilterAction] = useState<"all" | "block" | "allow">("all");
   const [filterList, setFilterList] = useState<string>("all");
   const [addOpen, setAddOpen] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<Rule | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const load = async () => {
     try {
@@ -66,9 +68,16 @@ export default function Rules() {
   };
 
   const remove = async (r: Rule) => {
-    if (!confirm(`Delete rule ${ruleText(r)}?`)) return;
-    await apiDelete(`/v1/rules/${r.id}`);
-    load();
+    setDeleting(true);
+    try {
+      await apiDelete(`/v1/rules/${r.id}`);
+      setPendingDelete(null);
+      await load();
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      setDeleting(false);
+    }
   };
 
   if (loading) return <div className="flex justify-center py-20"><Spinner className="h-8 w-8" /></div>;
@@ -127,7 +136,7 @@ export default function Rules() {
                     <td className="px-4 py-2 text-xs text-zinc-500">{sourceLabel(r)}</td>
                     <td className="px-4 py-2"><Toggle checked={r.enabled} onChange={() => toggle(r)} /></td>
                     <td className="px-4 py-2 text-right">
-                      <button onClick={() => remove(r)} className="text-zinc-400 hover:text-red-500"><Trash2 size={15} /></button>
+                      <button onClick={() => setPendingDelete(r)} className="text-zinc-400 hover:text-red-500"><Trash2 size={15} /></button>
                     </td>
                   </tr>
                 ))}
@@ -139,6 +148,18 @@ export default function Rules() {
       </Card>
 
       <AddRuleModal open={addOpen} onClose={() => setAddOpen(false)} onDone={() => { setAddOpen(false); load(); }} />
+
+      <ConfirmDialog
+        open={!!pendingDelete}
+        onClose={() => setPendingDelete(null)}
+        onConfirm={() => pendingDelete && remove(pendingDelete)}
+        title={`Delete rule ${pendingDelete ? ruleText(pendingDelete) : ""}?`}
+        confirmLabel="Delete rule"
+        busy={deleting}
+      >
+        This permanently removes the rule from {pendingDelete ? sourceLabel(pendingDelete) : "its source"}.
+        This cannot be undone.
+      </ConfirmDialog>
     </div>
   );
 }
