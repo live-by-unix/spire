@@ -4,6 +4,12 @@ All notable changes to Spire are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.5]
+
+### Added
+
+- Activity page now shows an "Active bypasses" card listing every temporary/persistent bypass (created via the browser block page or manually) with per-bypass Revoke buttons and confirmation dialogs.
+
 ## [1.0.4]
 
 ### Fixed
